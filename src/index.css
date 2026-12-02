@@ -1,0 +1,251 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --paper: #F7F5EF;
+    --paper-muted: #EFECE3;
+    --surface: #FFFFFF;
+    --surface-hover: #FAFAFA;
+    --ink: #14171C;
+    --ink-muted: #5B6270;
+    --line: #E5E1D8;
+    --line-active: #14171C;
+    --verified: #12925F;
+    --partial: #C97A1D;
+    --flagged: #C4453B;
+    --scan: #2E86DE;
+
+    --font-display: 'Space Grotesk', system-ui, sans-serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+
+    /* Custom Signature Easing Curves */
+    --ease-instrument: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* Proxy System Tokens */
+    --proxy-surface: #FFFFFF;
+    --proxy-line: #E5E1D8;
+  }
+
+  .dark {
+    --paper: #0A0D12;
+    --paper-muted: #121620;
+    --surface: #141820;
+    --surface-hover: #1C222E;
+    --ink: #F0F4F8;
+    --ink-muted: #8E97A8;
+    --line: #242B38;
+    --line-active: #3E4759;
+    --verified: #10B981;
+    --partial: #F59E0B;
+    --flagged: #EF4444;
+    --scan: #3B82F6;
+
+    /* Proxy System Tokens (Dark Mode) */
+    --proxy-surface: #141820;
+    --proxy-line: #242B38;
+  }
+
+  html {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.4s var(--ease-instrument), color 0.4s var(--ease-instrument);
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background-color 0.4s var(--ease-instrument), color 0.4s var(--ease-instrument);
+  }
+}
+
+/* Fluid Typography Classes */
+.text-fluid-hero {
+  font-size: clamp(3.8rem, 10vw, 8.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.text-fluid-section {
+  font-size: clamp(2rem, 5vw, 3.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.text-fluid-subhead {
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  line-height: 1.5;
+}
+
+/* Typography Helpers */
+.font-display { font-family: var(--font-display); }
+.font-body { font-family: var(--font-body); }
+.font-mono { font-family: var(--font-mono); }
+
+/* Theme Helpers */
+.bg-paper { background-color: var(--paper); }
+.bg-surface { background-color: var(--surface); }
+.text-ink { color: var(--ink); }
+.text-ink-muted { color: var(--ink-muted); }
+.border-line { border-color: var(--line); }
+
+/* Elevated Card Shadows */
+.card-elevated {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 20px -2px rgba(20, 23, 28, 0.05), 0 2px 6px -1px rgba(20, 23, 28, 0.03);
+  transition: all 0.35s var(--ease-spring);
+}
+
+.dark .card-elevated {
+  box-shadow: 0 8px 32px -4px rgba(0, 0, 0, 0.4), 0 2px 8px -2px rgba(0, 0, 0, 0.3);
+}
+
+.card-elevated:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 20px 40px -8px rgba(20, 23, 28, 0.12), 0 8px 16px -4px rgba(20, 23, 28, 0.06);
+  border-color: var(--line-active);
+}
+
+.dark .card-elevated:hover {
+  box-shadow: 0 24px 48px -8px rgba(0, 0, 0, 0.6), 0 0 20px 1px rgba(46, 134, 222, 0.15);
+}
+
+/* Gradient Scanner Border */
+.card-gradient-border {
+  position: relative;
+  background-color: var(--surface);
+  border-radius: 1rem;
+  padding: 1px;
+  background-clip: padding-box;
+}
+
+.card-gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 1rem;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--scan), var(--flagged));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.6;
+  transition: opacity 0.3s var(--ease-instrument);
+}
+
+.card-gradient-border:hover::before {
+  opacity: 1;
+}
+
+/* Lenis Scroll Smoothness */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Glowing Effects for SVG Document & Pipeline Signal Ignitions */
+.glow-verified {
+  filter: drop-shadow(0 0 16px rgba(18, 146, 95, 0.7));
+}
+
+.glow-partial {
+  filter: drop-shadow(0 0 16px rgba(201, 122, 29, 0.7));
+}
+
+.glow-flagged {
+  filter: drop-shadow(0 0 16px rgba(196, 69, 59, 0.75));
+}
+
+.glow-scan {
+  filter: drop-shadow(0 0 18px rgba(46, 134, 222, 0.85));
+}
+
+/* Keyframe Animations */
+@keyframes marqueeLeft {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marqueeRight {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0%); }
+}
+
+.animate-marquee-left {
+  animation: marqueeLeft 28s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marqueeRight 34s linear infinite;
+}
+
+@keyframes floatAnim {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(0.5deg); }
+}
+
+.animate-float {
+  animation: floatAnim 5s ease-in-out infinite;
+}
+
+@keyframes progressBar {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(0%); }
+}
+
+.animate-progress {
+  animation: progressBar 2.2s ease-in-out infinite;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s var(--ease-instrument) forwards;
+}
+
+/* Interactive Ambient Canvas */
+.interactive-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.6;
+}
+
+/* Custom Scrollbar for Container Scrolling */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--line-active);
+  border-radius: 9999px;
+}
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-active) transparent;
+}
